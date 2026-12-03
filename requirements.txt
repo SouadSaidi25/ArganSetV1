@@ -1,0 +1,12 @@
+torch>=2.0.0
+torchvision>=0.15.0
+torchmetrics>=1.0.0
+numpy>=1.23.0
+pandas>=1.5.0
+matplotlib>=3.6.0
+albumentations>=1.3.0
+rasterio>=1.3.0
+einops>=0.6.0
+scipy>=1.10.0
+huggingface_hub>=0.20.0   # only for --pretrained (SegFormer ImageNet weights)
+safetensors>=0.4.0        # only for --pretrained
