@@ -25,7 +25,7 @@ Argan woodland is an open-canopy dryland forest: crowns are sparse and scattered
 | What | Where |
 |---|---|
 | Sample of the dataset (16 patches per split) | this repository (`train/`, `val/`, `test/`) |
-| Complete dataset (2000 patches, masks, split files) | Zenodo, DOI: **[to be added]** |
+| Complete dataset (2000 patches, masks, split files) | Zenodo, DOI: **https://doi.org/10.5281/zenodo.24840183** |
 | Code of all baseline models | this repository |
  
 The complete dataset is available to editors and reviewers through a private link during peer review and will be made public upon publication of the article. The Mohammed VI imagery was provided by the National Center for Scientific and Technical Research (CNRST), Morocco; only image patches covering argan areas are distributed.
