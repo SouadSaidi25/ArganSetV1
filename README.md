@@ -187,6 +187,4 @@ The Mohammed VI satellite imagery was provided by the National Center for Scient
  
 ## Contact
  
-Souad Saidi, IRF-SIC Laboratory, Ibnou Zohr University, Agadir, Morocco: souad.saidi@edu.uiz.ac.ma. Questions and feedback are welcome through GitHub issues.
-
-Anonymized for peer review. Feel free to open an issue for questions or feedback.
+Souad Saidi, IRF-SIC Laboratory, Ibnou Zohr University, Agadir, Morocco: souad.saidi@edu.uiz.ac.ma. 
