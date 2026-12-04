@@ -28,7 +28,7 @@ Argan woodland is an open-canopy dryland forest: crowns are sparse and scattered
 | Complete dataset (2000 patches, masks, split files) | Zenodo, DOI: **https://doi.org/10.5281/zenodo.24840183** |
 | Code of all baseline models | this repository |
  
-The complete dataset is available to editors and reviewers through a private link during peer review and will be made public upon publication of the article. The Mohammed VI imagery was provided by the National Center for Scientific and Technical Research (CNRST), Morocco; only image patches covering argan areas are distributed.
+The complete dataset is available to editors and reviewers through a private link during peer review and will be made public upon publication of the article. The Mohammed VI imagery was provided by the National Centre for Scientific and Technical Research (CNRST), Morocco; only image patches covering argan areas are distributed.
  
 ---
 ## Dataset
@@ -40,7 +40,7 @@ The complete dataset is available to editors and reviewers through a private lin
 | Pixel size | 0.5 m (pan-sharpened) |
 | Bands | 4: band 1 = red, band 2 = green, band 3 = blue, band 4 = near-infrared |
 | Labels | binary mask: 1 = argan canopy, 0 = background |
-| Sensor | Mohammed VI, acquisition of September 2020 |
+| Sensor | Mohammed VI, acquisition in September 2020 |
 | Area covered | about 820 ha of the Admine forest |
 | Annotated tree objects | more than 13,500 |
 | Region | Southwestern Morocco |
