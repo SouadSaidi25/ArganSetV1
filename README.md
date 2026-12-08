@@ -76,8 +76,6 @@ ArganSetV1/
 ```
 
 
-> **Note on splits:** Patches are divided using a spatially stratified strategy to prevent data leakage from spatial autocorrelation. Each subset covers a distinct geographic zone of the original image.
-
 ---
 
 ## Annotation Pipeline
@@ -106,11 +104,25 @@ ArganSet_V1 was benchmarked against 7 segmentation architectures across 3 loss f
 | Swin-UNet | Transformer | Swin-T depths [2, 2, 6, 2], window 8, 128 × 128 input | 41.3 | 200 |
 | SegFormer | Transformer | MiT-B1 encoder | 13.7 | 200 |
 
-All models were trained from scratch using 4-band input (RGB + NIR).
-
-
+All models take the four bands (RGB + NIR) as input and were trained from scratch. ImageNet-pretrained versions of SegFormer-B1 and Swin-UNet were also trained to measure the effect of pretraining (`--pretrained`).
+ 
+### Training protocol
+ 
+- Inputs: the four bands, each standardized with the mean and standard deviation of the training set.
+- Augmentation: horizontal and vertical flips and random 90° rotations (p = 0.5 each), transposition (p = 0.2–0.3).
+- Optimizer: AdamW, constant learning rate 1e-4, weight decay 0.01, batch size 32, **200 epochs** for every model, no scheduler and no early stopping.
+- The checkpoint with the best validation IoU (pooled over all validation pixels) is kept and evaluated once on the test set.
+- Losses: Dice, Dice + BCE and Dice + Focal. The loss of each architecture was selected on the validation set, and that configuration was trained with three seeds (42, 1 and 2).
 
 ---
+
+### Evaluation
+ 
+- Pooled metrics (canopy IoU, F1, precision, recall, mIoU) over all test pixels, and per-image canopy IoU and F1 averaged over the test patches (patches without canopy in both the reference and the prediction are excluded).
+- Object-level metrics: connected components (8-connectivity, at least 4 pixels) matched one-to-one at IoU ≥ 0.5.
+- Paired comparisons between models: spatial block bootstrap on per-image metrics (4 × 4-patch blocks, 26 blocks, 10,000 resamples, seed-42 runs), Holm correction over all 110 tests. 
+ 
+Results will be added after publication of the article.
 
 ## Installation
 
