@@ -100,13 +100,13 @@ ArganSet_V1 was benchmarked against 7 segmentation architectures across 3 loss f
 
 | Model | Type | Configuration | Params (M) | Epochs |
 |---|---|---|---|---|
-| U-Net | CNN | original U-Net, 64–1024 filters | 31.0 | 150 |
-| U-Net++ | CNN | nested U-Net, VGG blocks, 32–512 filters | 9.2 | 250 |
+| U-Net | CNN | original U-Net, 64–1024 filters | 31.0 | 200 |
+| U-Net++ | CNN | nested U-Net, VGG blocks, 32–512 filters | 9.2 | 200 |
 | DeepLabV3+ | CNN | ResNet-50 encoder, ASPP rates 6/12/18 | 40.4 | 200 |
 | CS-TransED | Hybrid | convolutional encoder–decoder with MobileViT blocks | 3.2 | 200 |
 | TransUNet | Hybrid | TransUNet-style: CNN encoder + 6 transformer blocks (dim 512) | 17.2 | 200 |
-| Swin-UNet | Transformer | Swin-T depths [2, 2, 6, 2], window 8, 128 × 128 input | 41.3 | 300 |
-| SegFormer | Transformer | MiT-B1 encoder | 13.7 | 300 |
+| Swin-UNet | Transformer | Swin-T depths [2, 2, 6, 2], window 8, 128 × 128 input | 41.3 | 200 |
+| SegFormer | Transformer | MiT-B1 encoder | 13.7 | 200 |
 
 All models were trained from scratch using 4-band input (RGB + NIR).
 
