@@ -26,17 +26,16 @@ IMAGE_SIZE: int = 128
 IN_CHANNELS: int = 4
 NUM_CLASSES: int = 1
 
-# Number of training epochs per model (fixed, no early stopping), as in the paper.
+# Number of training epochs (fixed, no early stopping), 200 for every model.
 EPOCHS = {
-    "unet": 150,
-    "unet_nested": 250,
+    "unet": 200,
+    "unet_nested": 200,
     "deeplabv3plus": 200,
     "cs_transed": 200,
     "trans_unet": 200,
-    "segformer": 300,
-    "swin_unet": 300,
+    "segformer": 200,
+    "swin_unet": 200,
 }
-
 # Probability of the transpose augmentation per model, as in the paper.
 TRANSPOSE_P = {"unet": 0.3, "unet_nested": 0.3, "deeplabv3plus": 0.3}  # 0.2 for the other models
 
