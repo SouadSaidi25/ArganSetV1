@@ -140,9 +140,9 @@ def visualize_random_preds(
         fp = (seg_out == 1) & (mask == 0)
         fn = (seg_out == 0) & (mask == 1)
 
-        overlay[tp] = [0, 1, 0]  # green  = correct
-        overlay[fp] = [1, 0, 0]  # red    = false alarm
-        overlay[fn] = [0, 0, 1]  # blue   = missed
+        overlay[tp] = [0, 1, 0]  # green = correctly segmented
+        overlay[fn] = [1, 0, 0]  # red   = missed tree (false negative)
+        overlay[fp] = [0, 0, 1]  # blue  = false alarm (false positive)
 
         titles = ["Original Image", "Prediction", "Ground Truth", "Overlay"]
         imgs = [rgb, seg_out, mask, overlay]
