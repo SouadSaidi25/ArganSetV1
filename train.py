@@ -39,7 +39,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--in-channels", type=int, default=config.IN_CHANNELS)
     parser.add_argument("--num-classes", type=int, default=config.NUM_CLASSES)
 
-    parser.add_argument("--epochs", type=int, default=None, help="Default: config.EPOCHS[model].")
+    parser.add_argument("--epochs", type=int, default=None,
+        help="Default: config.EPOCHS[model] = 200 for every model. "
+             "Setting a different value changes the training budget.",)
     parser.add_argument("--transpose-p", type=float, default=None, help="Default: config.TRANSPOSE_P (0.2 or 0.3).")
     parser.add_argument("--train-batch-size", type=int, default=32)
     parser.add_argument("--eval-batch-size", type=int, default=64)
@@ -71,6 +73,14 @@ def main() -> None:
     transpose_p = args.transpose_p if args.transpose_p is not None else config.TRANSPOSE_P.get(args.model, 0.2)
     run_name = args.run_name or default_run_name(args.model, args.loss, args.seed, args.pretrained,
                                                  args.aspp_rates is not None)
+
+     # Record the settings actually used for this run
+    print(
+        f"Run {run_name}: model={args.model}, loss={args.loss}, epochs={epochs}, "
+        f"seed={args.seed}, lr={args.lr}, weight_decay={args.weight_decay}, "
+        f"batch_size={args.train_batch_size}, transpose_p={transpose_p}, "
+        f"pretrained={args.pretrained}"
+    )
     checkpoint_dir = Path(args.checkpoint_dir)
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     set_seed(args.seed)
