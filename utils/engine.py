@@ -4,8 +4,12 @@
   early stopping). After every epoch the Tree IoU is computed on the validation set, pooled over
   all validation pixels, and the best checkpoint is saved.
 - Evaluation: tree and background IoU / F1 / precision / recall pooled over all test pixels,
-  mIoU (mean of tree and background IoU), per-image Tree IoU and F1 with 95% bootstrap
-  confidence intervals, and inference time per patch.
+  mIoU (mean of tree and background IoU), per-image Tree IoU and F1, and inference time per patch.
+- The per-image results are saved to ``{out_prefix}_per_image.csv``. These files are the input of the
+  paired spatial block bootstrap in ``notebooks/arganset-analysis.ipynb`` (section 6), which produces
+  the significance tests of the paper (Tables 4 and A2).
+- Training settings used in the paper: 200 epochs, AdamW (lr 1e-4, weight decay 0.01), batch size 32,
+  no scheduler, no early stopping, seeds 42, 1 and 2.
 """
 
 from __future__ import annotations
@@ -142,12 +146,15 @@ def eval_model(
 ) -> Dict[str, float]:
     """Evaluate ``model`` (load the best checkpoint first) on the test set.
 
-    Returns pooled tree / background / macro metrics, per-image Tree IoU and F1 with 95%
-    bootstrap CIs (patches with no tree pixels in either reference or prediction are excluded),
-    and inference time per patch (forward pass only, after a GPU warm-up).
+    Returns pooled tree / background / macro metrics, per-image Tree IoU and F1 (patches with no
+    tree pixels in either reference or prediction are excluded), a descriptive i.i.d. bootstrap
+    interval for each per-image mean (not used in the paper), and inference time per patch
+    (forward pass only, after a GPU warm-up).
     If ``out_prefix`` is given, saves ``{out_prefix}_per_image.csv`` and
     ``{out_prefix}_pred.npz`` (bit-packed binary predictions, used by the analysis notebook).
     """
+    assert not isinstance(test_dataloader.sampler, torch.utils.data.RandomSampler), \
+        "test_dataloader must use shuffle=False so that patch names match the per-image results"
     model.eval()
     model.to(device)
     tp = fp = fn = tn = 0
@@ -196,12 +203,18 @@ def eval_model(
     r["ms_per_patch"] = 1000 * infer_time / max(n_imgs, 1)
     r["loss"] = loss_sum / n_batches
 
+    # Mean per-image scores. The interval below comes from an i.i.d. bootstrap over individual
+    # patches for this model alone. It is descriptive only and is NOT used in the paper: the paper's
+    # paired tests use a spatial block bootstrap on per-image differences between two models
+    # (notebooks/arganset-analysis.ipynb, section 6).
     rng = np.random.default_rng(0)
     for name, v in (("img_tree_iou", np.array(img_iou)), ("img_tree_f1", np.array(img_f1))):
         v = v[~np.isnan(v)]
-        boots = rng.choice(v, (10000, len(v))).mean(1)
-        r[name] = float(v.mean())
-        r[name + "_ci_low"], r[name + "_ci_high"] = float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
+        r[name] = float(v.mean()) if len(v) else float("nan")
+        if len(v):
+            boots = rng.choice(v, (10000, len(v))).mean(1)
+            r[name + "_iid_ci_low"] = float(np.percentile(boots, 2.5))
+            r[name + "_iid_ci_high"] = float(np.percentile(boots, 97.5))
     r["n_images_scored"] = int((~np.isnan(np.array(img_iou))).sum())
 
     if out_prefix is not None:
