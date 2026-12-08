@@ -67,7 +67,8 @@ ArganSetV1/
 ├── models/                # the seven architectures and a model factory
 ├── utils/                 # losses, metrics, object matching, transforms, training engine,
 │                          # ImageNet initialization, visualization
-├── notebooks/             # Notebooks used to produce the results
+├── notebooks/              training notebooks (one per architecture) and
+│                          # arganset-analysis-A1-A2.ipynb (code for Tables A1 and A2)
 ├── config.py              # band order, default paths and sizes
 ├── dataset.py             # dataset class and data loaders
 ├── train.py               # training script
