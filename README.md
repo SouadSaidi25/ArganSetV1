@@ -39,7 +39,7 @@ The complete dataset is available to editors and reviewers through a private lin
 | Patch size | 128 × 128 pixels (64 × 64 m) |
 | Pixel size | 0.5 m (pan-sharpened) |
 | Bands | 4: band 1 = red, band 2 = green, band 3 = blue, band 4 = near-infrared |
-| Labels | binary mask: 1 = argan canopy, 0 = background |
+| Labels | binary mask: 255 = argan canopy, 0 = background |
 | Sensor | Mohammed VI, acquisition in September 2020 |
 | Area covered | about 820 ha of the Admine forest |
 | Annotated tree objects | more than 13,500 |
@@ -59,8 +59,6 @@ The complete dataset is available to editors and reviewers through a private lin
 
 
 ---
-
-## Dataset Structure
 ## Repository structure
  
 ```
@@ -129,36 +127,25 @@ pip install -r requirements.txt
 ### Load the dataset
 
 ```python
-from dataset import ArganDataset
-from torch.utils.data import DataLoader
+from dataset import load_split_dataframes, build_dataloaders
+from utils.transforms import calculate_tiff_statistics
 
-train_dataset = ArganDataset(
-    split='train',
-    data_dir='path/to/ArganSet_V1'
-)
-
-train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
+train_df, val_df, test_df = load_split_dataframes('path/to/ArganSet_V1')
+mean, std = calculate_tiff_statistics(train_df, band_config=[1, 2, 3, 4])
+train_dl, val_dl, test_dl = build_dataloaders(train_df, val_df, test_df,
+                                              band_config=[1, 2, 3, 4], mean=mean, std=std)
 ```
 
 ### Train a model
 
 ```python
-python train.py \
-    --model unet \
-    --loss dice_focal \
-    --epochs 200 \
-    --batch_size 32 \
-    --lr 0.001 \
-    --data_dir path/to/ArganSet_V1
+python train.py --model unet --loss dice --seed 42 --data-dir path/to/ArganSet_V1
 ```
 
 ### Evaluate
 
 ```python
-python evaluate.py \
-    --model unet \
-    --checkpoint path/to/checkpoint.pth \
-    --data_dir path/to/ArganSet_V1
+python evaluate.py --model unet --loss dice --checkpoint path/to/checkpoint.pth --data-dir path/to/ArganSet_V1
 ```
 
 ---
